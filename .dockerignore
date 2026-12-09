@@ -1,0 +1,11 @@
+node_modules
+.eve
+.output
+.env*
+*.json.bak
+answer.json
+body.json
+body2.json
+june.txt
+stream.txt
+test-file.txt
