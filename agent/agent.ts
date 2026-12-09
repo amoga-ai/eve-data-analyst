@@ -13,8 +13,8 @@ export default defineAgent({
   // pg has optional native bindings (pg-native), so keep it out of the bundle.
   build: { externalDependencies: ["pg"] },
   limits: {
-    maxInputTokensPerSession: 5_000_000,
-    maxOutputTokensPerSession: 100_000,
+    sessionUsage: ({ window }) =>
+      window.inputTokens - window.cacheReadTokens >= 500_000,
   },
   model: openrouter("qwen/qwen3.6-flash"),
   // Context window of the model, in tokens. Check the model's page on OpenRouter and adjust if needed.
